@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IHaveASevereBrainrot</title>
+</head>
+<body>
+    <script>
+    let currentIdPosition = 5
+    const expenceTrackers = {
+        expenses: [
+        { id: 1, title: "OOO.BurgerKing", amount: 1044.68, category: "FastFood" },
+        { id: 2, title: "LOLBIT-gaming", amount: 2400.00, category: "Digital_expences" },
+        { id: 3, title: "OOO.Limondanica", amount: 350, category: "FastFood" },
+        { id: 4, title: "Rostelecom", amount: 200, category: "Connection"}
+        ],
+
+        addExpense: function(name, summ, categoryAdd, currentIdPosition, expenses){
+            let LOLS = parseFloat(summ);
+
+            if(typeof name === 'string' && typeof LOLS === 'number' && typeof categoryAdd === 'string'){
+                Lol = { id: currentIdPosition, title: name, amount: LOLS, category: categoryAdd}
+                expenses.push(Lol)
+                currentIdPosition++
+                return currentIdPosition
+            }
+            else{
+                console.log("Ошибка ввода данных")
+            }
+        },
+
+            printAllExpenses: function(expenses, currentIdPosition){
+            for(let i = 0; i < currentIdPosition; i++){
+                console.log(expenses[i])
+            }
+        },
+
+        getTotalAmount: function(expenses, currentIdPosition){
+            let summary = 0;
+            for(const expence of expenses){
+                summary += expence.amount
+            }
+            for(const expence of expenses){
+                console.log("Вы потратили: ", expence.amount, " на: ", expence.category, " компании: ", expence.title)
+            }
+            console.log("Всего потрачено: ", summary)
+            return summary
+        },
+
+        getExpencesByCategory: function(expenses, categoryToCheck){
+            if(typeof categoryToCheck === 'string'){
+                let catExpence = []
+                let totalWaste = 0
+                for(const expence of expenses){
+                    if (expence.category == categoryToCheck){
+                        catExpence.push(expence)
+                        totalWaste += expence.amount
+                    }
+                }
+                console.log("Вы зачем-то потратили: ", totalWaste, " на: ", categoryToCheck)
+
+                return catExpence
+            }
+            else{
+                console.log("Некорретный ввод")
+            }
+        },
+
+        findExpenceByTitle: function(expenses, string, currentIdPosition){
+            if(typeof string === 'string'){
+                let amountToAdd = 0
+                let Found = false
+                let FoundName
+                let FoundCategory
+                for(const expence of expenses){
+                    if(expence.title == string){
+                        console.log(expence)
+                        Found = true
+                        FoundName = expence.title
+                        FoundCategory = expence.category
+                        break
+                    }
+                }
+                if(Found){
+                    let Desicion = prompt("Хотите добавить ещё строку такого же типа? (true/false)")
+                    if(Desicion == "true"){
+                        amountToAdd = prompt("Введите сумму расхода")
+                        addExpense(FoundName, amountToAdd,FoundCategory, currentIdPosition, expenses)
+                    }
+                    else if(Desicion == "false"){
+                    }
+                    else{
+                        console.log("Некорректный ввод")
+                    }
+                }
+                else{
+                    console.log("Не найдено")
+                }
+            }
+            else{
+                console.log("Некорректный ввод")
+            }
+        },
+
+        deleteExpenseByID: function(expenses, id, currentIdPosition){
+            let XD = parseInt(id)
+            if(typeof XD === Number){
+                let Found = false
+                for(const expence of expenses){
+                    if(expence.id == XD){
+                        expenses = expenses.filter(expences => expences != expence)
+                        currentIdPosition =- 1
+                        Found = true
+                        break
+                    }
+                }
+                if(!(Found)){
+                    console.log("ID не найден")
+                }
+            }
+        },
+
+        printAllCategoryStats: function(expences, currentIdPosition){
+            let categories = {}
+            for(const expence of expences){
+                const category = expence.category
+
+                if (!categories[category]) {
+                    categories[category] = {
+                        count: 0,
+                        total: 0,
+                    };
+                }
+
+                categories[category].count++;
+                categories[category].total += expence.amount;
+            }
+            for(const categoryName in categories){
+                    const stats = categories[categoryName]
+
+                    console.log("Категория: ", categoryName)
+                    console.log("Всего пунктов: ", stats.count)
+                    console.log("Всего расхода: ", stats.total)
+                }
+        }
+    }
+
+    let name = prompt("Введите название транзакции: ")
+    let summ = prompt("Введите сумму расхода: ")
+    let categoryAdd = prompt("Введите категорию расхода")
+
+    expenceTrackers.addExpense(name, summ, categoryAdd, currentIdPosition, expenceTrackers.expenses)
+
+    expenceTrackers.printAllExpenses(expenceTrackers.expenses, currentIdPosition)
+
+    expenceTrackers.getTotalAmount(expenceTrackers.expenses, currentIdPosition)
+
+    let categoryToCheck = prompt("Введите категорию для проверки: ")
+    expenceTrackers.getExpencesByCategory(expenceTrackers.expenses, categoryToCheck)
+
+    let Name = prompt("Введите название тразакции для поиска")
+    expenceTrackers.findExpenceByTitle(expenceTrackers.expenses, Name, currentIdPosition)
+
+    let input = prompt("Введите ID для удаления")
+    expenceTrackers.deleteExpenseByID(expenceTrackers.expenses, input)
+    expenceTrackers.printAllExpenses(expenceTrackers.expenses, currentIdPosition)
+
+    expenceTrackers.printAllCategoryStats(expenceTrackers.expenses, currentIdPosition)
+
+
+    </script>
+</body>
+</html>
